@@ -1,0 +1,12 @@
+{
+  "name": "pwa-manteniment",
+  "version": "1.0.0",
+  "description": "Gestor de comunicats de manteniment offline-first (PWA + Express)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

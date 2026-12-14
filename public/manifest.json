@@ -1,0 +1,17 @@
+{
+  "name": "Gestor de Comunicats de Manteniment",
+  "short_name": "Manteniment",
+  "description": "Aplicació PWA per registrar incidències de manteniment fora de línia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1e3a5f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

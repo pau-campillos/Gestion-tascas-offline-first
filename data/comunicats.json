@@ -1,0 +1,29 @@
+[
+  {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "titol": "Revisió quadre elèctric",
+    "ubicacio": "Soterrani -2, Nau A",
+    "descripcio": "Comprovar diferencial principal i estat dels fusibles.",
+    "estat": "resolt",
+    "versio": 2,
+    "actualitzatA": "2026-11-26T09:11:45.057Z"
+  },
+  {
+    "id": "7e4ce16b-f117-444d-b293-edd99a52f87f",
+    "titol": "Fuga important",
+    "ubicacio": "Soterrani 2",
+    "descripcio": "",
+    "estat": "resolt",
+    "versio": 4,
+    "actualitzatA": "2026-11-26T11:11:00.992Z"
+  },
+  {
+    "id": "1d40a5be-aa68-446b-b902-6af1c039c686",
+    "titol": "cultivar camp conreu 2",
+    "ubicacio": "camp",
+    "descripcio": "cultivar ceps",
+    "estat": "en_curs",
+    "versio": 24,
+    "actualitzatA": "2026-12-03T10:23:57.445Z"
+  }
+]

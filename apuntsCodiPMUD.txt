@@ -1,0 +1,33 @@
+SHELL_CACHE ('manteniment-shell-v1'): (l’esquelet visual de l’app: index.html, style.css, app.js, db.js, icon.svg).
+
+DATA_CACHE ('manteniment-data-v1'): guardar l’última resposta JSON que ens ha donat /api/comunicats. Els separem perquè, si demà canvies el disseny i esborres SHELL_CACHE, no perdis les dades que tenies desades a DATA_CACHE.
+
+
+
+
+El nom /api/: l’hem inventat nosaltres a server.js per separar les rutes que retornen fitxers web de les rutes que retornen dades en JSON.
+
+
+
+
+Al usar window.addEventListener('online', ...), te estás suscribiendo a un evento del sistema operativo y del navegador
+
+
+Navegadores con Background Sync (Chrome, Edge, Android)
+Aquí la condición if (!('SyncManager' in window)) es falsa, así que el if se salta y sincronitzarManualment() no se ejecuta.
+¿Quién sincroniza entonces? El Service Worker en segundo plano mediante el evento sync de sw.js (que registraste al guardar el formulario con swRegistration.sync.register('sync-comunicats')).
+
+Navegadores sin Background Sync (Safari/iOS, Firefox)
+Como estos navegadores no implementan SyncManager, la condición if (!('SyncManager' in window)) es verdadera
+
+
+Funcio fetch del SW:s
+La Cache API és un magatzem del navegador que funciona com una fotocopiadora d’URLs: guarda una adreça (GET /index.html o GET /api/comunicats) al costat d’una còpia exacta del fitxer o resposta que va retornar el servidor.
+
+
+Guardar canvi:
+En app.js, la funció submit (event listener)
+await DB.desarRegistre(DB.STORE_COMUNICATS, comunicat); -> guarda el registre a la indexed DB per a que l'usuari ja vegi el que ha creat
+
+await DB.encuarOperacio(method, url, comunicat); -> guarda tot el que serà necessari amb wifi per a sincronitzar (metode, el que, url, etc)
+ProgramarSincronització, farà aixo: swRegistration.sync.register('sync-comunicats')->he deixat feina pendent a IndexedDB. Quan torni a haver-hi cobertura, desperta el meu Service Worker
